@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stress Check - StressCheck</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .quiz-container { max-width: 800px; margin: 50px auto; background: white; padding: 40px; border-radius: 20px; box-shadow: 0 10px 25px rgba(0,0,0,0.05); }
+        .option-item { 
+            padding: 15px 20px; border: 2px solid #E5E7EB; border-radius: 12px; margin-bottom: 12px; 
+            cursor: pointer; transition: 0.3s; font-weight: 500;
+        }
+        .option-item:hover { border-color: var(--icon-teal); background: #F0FDFA; }
+        #resultArea { display: none; text-align: center; }
+        .score-num { font-size: 60px; font-weight: 800; color: var(--icon-teal); margin: 20px 0; }
+    </style>
+</head>
+<body style="background: #F3F4F6;">
+
+    <div class="container">
+        <div class="quiz-container">
+            <div style="text-align: right; margin-bottom: 10px;">
+                <a href="quiz.html?history=1" class="btn btn-dark">Quiz History</a>
+            </div>
+            <!-- Câu hỏi -->
+            <div id="quizContent">
+                <p id="qNumber" style="color: var(--text-gray); font-weight: 600;">Question 1/5</p>
+                <h2 id="qTitle" style="margin: 20px 0; font-size: 26px;">Loading...</h2>
+                <div id="optionsList"></div>
+            </div>
+
+            <!-- Kết quả -->
+            <div id="resultArea">
+                <div class="icon-box bg-teal" style="margin: 0 auto 20px; width: 70px; height: 70px; font-size: 30px;">
+                    <i class="fas fa-poll-h"></i>
+                </div>
+                <h2>Analysis Results</h2>
+                <div class="score-num" id="totalScore">0</div>
+                <h3 id="resStatus">Level: Normal</h3>
+                <p id="resAdvice" style="color: var(--text-gray); margin: 20px auto 30px; max-width: 700px; line-height: 1.6; text-align: left;"></p>
+                <!-- history container -->
+                <div id="historyArea" style="margin-top:20px; font-size:14px; color:var(--text-gray);"></div>
+                <div style="display: flex; gap: 15px; justify-content: center; flex-wrap: wrap;">
+                    <a href="index.html" class="btn btn-dark">Return to Home</a>
+                    <button onclick="location.reload()" class="btn btn-yellow">Try Again</button>
+                    <!-- start now option similar to home page -->
+                    <a href="index.html?startModal=1" class="btn btn-yellow">Start Now <i class="fas fa-arrow-right" style="margin-left: 8px;"></i></a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Security check: If not logged in, redirect to login page
+        if (!localStorage.getItem('currentUser')) { window.location.href = 'login.html'; }
+
+        // check URL params for history mode
+        const urlParams = new URLSearchParams(window.location.search);
+        const historyMode = urlParams.get('history') === '1';
+        if (historyMode) {
+            // hide quiz content immediately and adjust results panel
+            document.addEventListener('DOMContentLoaded', () => {
+                document.getElementById('quizContent').style.display = 'none';
+                document.getElementById('resultArea').style.display = 'block';
+                // hide the score/status/advice elements since we're only showing history
+                document.getElementById('totalScore').style.display = 'none';
+                document.getElementById('resStatus').style.display = 'none';
+                document.getElementById('resAdvice').style.display = 'none';
+                renderHistory();
+            });
+        }
+
+        const questions = [
+            { t: "In the last month, how often have you been upset because of something that happened unexpectedly?" },
+            { t: "In the last month, how often have you felt that you were unable to control the important things in your life?" },
+            { t: "In the last month, how often have you felt nervous and stressed?" },
+            { t: "In the last month, how often have you felt confident about your ability to handle your personal problems?" },
+            { t: "In the last month, how often have you felt that things were going your way?" },
+            { t: "In the last month, how often have you found that you could not cope with all the things that you had to do?" },
+            { t: "In the last month, how often have you been able to control irritations in your life?" },
+            { t: "In the last month, how often have you felt that you were on top of things?" },
+            { t: "In the last month, how often have you been angered because of things that happened that were outside of your control?" },
+            { t: "In the last month, how often have you felt difficulties were piling up so high that you could not overcome them?" }
+        ];
+        const labels = ["Never", "Almost Never", "Sometimes", "Fairly Often", "Very Often"];
+        const reverseQuestions = [3, 4, 6, 7]; // 0-indexed: questions 4, 5, 7, 8
+        let cur = 0;
+        let scores = []; // Store individual question scores
+
+        function render() {
+            if (cur >= questions.length) return showResult();
+            document.getElementById('qNumber').innerText = `Question ${cur + 1}/${questions.length}`;
+            document.getElementById('qTitle').innerText = questions[cur].t;
+            document.getElementById('optionsList').innerHTML = labels.map((l, i) => `
+                <div class="option-item" onclick="handle(${i})">${l}</div>
+            `).join('') + `
+                <div style="display: flex; gap: 15px; margin-top: 30px; justify-content: center;">
+                    <button onclick="goBack()" class="btn btn-dark" style="display: ${cur === 0 ? 'none' : 'inline-flex'};">← Back</button>
+                    <button onclick="nextQuestion()" class="btn btn-yellow" style="display: none;" id="nextBtn">Next →</button>
+                </div>
+            `;
+        }
+
+        let selectedScore = null;
+
+        function handle(s) {
+            selectedScore = s;
+            document.querySelectorAll('.option-item').forEach((item, idx) => {
+                if (idx === s) {
+                    item.style.borderColor = 'var(--icon-teal)';
+                    item.style.background = '#F0FDFA';
+                    item.style.fontWeight = '700';
+                } else {
+                    item.style.borderColor = '#E5E7EB';
+                    item.style.background = 'white';
+                    item.style.fontWeight = '500';
+                }
+            });
+            document.getElementById('nextBtn').style.display = 'inline-flex';
+        }
+
+        function nextQuestion() {
+            if (selectedScore === null) return;
+            scores.push(selectedScore);
+            cur++;
+            selectedScore = null;
+            render();
+        }
+
+        function goBack() {
+            if (cur > 0) {
+                cur--;
+                scores.pop();
+                selectedScore = null;
+                render();
+            }
+        }
+
+        function showResult() {
+            document.getElementById('quizContent').style.display = 'none';
+            document.getElementById('resultArea').style.display = 'block';
+            
+            // Calculate final score with reverse scoring
+            let totalScore = 0;
+            scores.forEach((score, idx) => {
+                if (reverseQuestions.includes(idx)) {
+                    totalScore += (4 - score);
+                } else {
+                    totalScore += score;
+                }
+            });
+
+            // save history before showing
+            addHistory(totalScore);
+            renderHistory();
+
+            document.getElementById('totalScore').innerText = totalScore + " points";
+            
+            let status = "", advice = "";
+            if(totalScore <= 13) {
+                status = "Mild stress (0-13)";
+                advice = `
+                    <p style="margin:4px 0;">1. Maintain good habits (Get 7-8 hours of sleep a day, avoid excessive caffeine).</p>
+                    <p style="margin:4px 0;">2. Keep a balance between work and personal life.</p>
+                    <p style="margin-top:8px;">-> You are doing a great job, continue keeping this positive spirit.</p>
+                `;
+            } else if(totalScore <= 26) {
+                status = "Moderate stress (14-26)";
+                advice = `
+                    <p style="margin:4px 0;">1. Reduce scrolling on social media (Unhealthy content, peer pressure).</p>
+                    <p style="margin:4px 0;">2. Prevent yourself from having negative thoughts.</p>
+                    <p style="margin:4px 0;">3. Manage your study time.</p>
+                    <p style="margin:4px 0;">4. Go out more, talk to friends, go jogging on weekends, breathe fresh air, etc.</p>
+                    <p style="margin-top:8px;">-> In short, if you follow the above advice, it will certainly improve your stress.</p>
+                `;
+            } else {
+                status = "High stress (27-40)";
+                advice = `
+                    <p style="margin:4px 0;">1. Reduce your workload immediately (Do not hesitate to ask friends for support and extend deadlines if needed).</p>
+                    <p style="margin:4px 0;">2. Learn how to say "no".</p>
+                    <p style="margin:4px 0;">3. Seek a psychological expert if you find it difficult to implement the above actions.</p>
+                    <p style="margin-top:8px;">-> If you are in this situation, please remember that your mental health is more valuable than any deadline; bravely saying 'no' and immediately seeking help is a vital priority right now.</p>
+                `;
+            }
+            document.getElementById('resStatus').innerText = status;
+            document.getElementById('resAdvice').innerHTML = advice;
+        }
+
+        render();
+
+        // history helper functions
+        function loadHistory() {
+            return JSON.parse(localStorage.getItem('quizHistory') || '[]');
+        }
+        function saveHistory(hist) {
+            localStorage.setItem('quizHistory', JSON.stringify(hist));
+        }
+        function addHistory(score) {
+            const hist = loadHistory();
+            // determine category for stored entry
+            let cat = '';
+            if(score <= 13) cat = 'Low stress';
+            else if(score <= 26) cat = 'Moderate stress';
+            else cat = 'High stress';
+            hist.push({ date: new Date().toLocaleString(), score, category: cat });
+            saveHistory(hist);
+        }
+        function renderHistory() {
+            const hist = loadHistory();
+            const container = document.getElementById('historyArea');
+            if (!container) return;
+            if (hist.length === 0) {
+                container.innerHTML = '<p>No history available yet.</p>';
+                return;
+            }
+            const html = ['<h3>Your Past Attempts</h3>'];
+            hist.forEach(entry => {
+                html.push(`<div style="margin-bottom:15px;"><strong>${entry.date}</strong> - ${entry.score} points (${entry.category})</div>`);
+            });
+            container.innerHTML = html.join('');
+        }
+
+        // render history immediately in case page revisited
+        renderHistory();
+    </script>
+</body>
+</html>

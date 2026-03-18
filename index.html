@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StressCheck - Home</title>
+    <!-- Font & Icon -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- HEADER -->
+    <header>
+        <div class="container">
+            <a href="index.html" class="logo">
+                <div style="width:35px; height:35px; background:var(--gradient-blue-end); border-radius:50%; display:flex; align-items:center; justify-content:center; color: white;">
+                    <i class="fas fa-brain"></i>
+                </div>
+                <span>StressCheck</span>
+            </a>
+            <nav class="nav-menu">
+                <a href="index.html">Home</a>
+                <a href="#tips">Solutions</a>
+                <a href="#contact">Contact</a>
+            </nav>
+            
+            <!-- LOGIN BUTTON AREA -->
+            <div style="display: flex; align-items: center; gap: 10px;">
+                <a href="login.html" class="btn btn-dark" id="headerLoginBtn">Login</a>
+                <div id="logoutArea"></div>
+            </div>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="hero">
+        <div class="container">
+            <h1>Live More Balanced</h1>
+            <p>A comprehensive toolkit to help you overcome stress and rediscover joy.</p>
+            <div style="display:inline-flex; gap:10px; flex-wrap:wrap;">
+                <a href="javascript:void(0)" onclick="batDauKiemTra()" class="btn btn-yellow">Start Now <i class="fas fa-arrow-right" style="margin-left: 8px;"></i></a>
+                <a href="quiz.html?history=1" class="btn btn-dark">Quiz History</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 1. COMMON CHALLENGES -->
+    <section class="section">
+        <div class="container">
+            <div class="section-header"><h2>Common Challenges</h2></div>
+            <div class="grid-3">
+    <div class="card"><div class="icon-box bg-purple"><i class="fas fa-book-open"></i></div><h3>Academic Pressure</h3><p>Piling deadlines, heavy workload, high expectations from parents and teachers. Fear of failing grades and exams.</p></div>
+    <div class="card"><div class="icon-box bg-blue"><i class="fas fa-clock"></i></div><h3>Time Management</h3><p>Struggling between studies, work, and social life. Always feeling rushed and never having enough time.</p></div>
+    <div class="card"><div class="icon-box bg-green"><i class="fas fa-dollar-sign"></i></div><h3>Finances</h3><p>Worried about tuition, living expenses, and social costs. Fear of running out of money.</p></div>
+    <div class="card"><div class="icon-box bg-orange"><i class="fas fa-users"></i></div><h3>Social Relationships</h3><p>Difficulty making friends, fear of judgment, feeling isolated.</p></div>
+    <div class="card"><div class="icon-box bg-pink"><i class="fas fa-heart-broken"></i></div><h3>Mental Health</h3><p>Feelings of anxiety, sadness, or loneliness.</p></div>
+    <div class="card"><div class="icon-box bg-teal"><i class="fas fa-briefcase"></i></div><h3>Career</h3><p>Uncertain about the future after graduation. Fear of not finding a good job.</p></div>
+</div>
+        </div>
+    </section>
+
+    <!-- 2. SOLUTIONS (POPUP) -->
+    <section class="section" id="tips" style="background:#F8FAFC">
+        <div class="container">
+            <div class="section-header"><h2>Stress Relief Tips</h2><p>Click to see details.</p></div>
+            <div class="grid-4">
+    <div class="card"><div class="icon-box bg-blue"><i class="fas fa-running"></i></div><span class="tag">Physical</span><h3>Exercise</h3><p>Release endorphins.</p><button class="card-link js-view-detail" data-id="1">View details <i class="fas fa-arrow-right"></i></button></div>
+    <div class="card"><div class="icon-box bg-purple"><i class="fas fa-brain"></i></div><span class="tag">Mental</span><h3>Meditation</h3><p>Reduce anxiety, boost focus.</p><button class="card-link js-view-detail" data-id="2">View details <i class="fas fa-arrow-right"></i></button></div>
+    <div class="card"><div class="icon-box bg-indigo"><i class="fas fa-moon"></i></div><span class="tag">Sleep</span><h3>Get Enough Rest</h3><p>Replenish energy.</p><button class="card-link js-view-detail" data-id="3">View details <i class="fas fa-arrow-right"></i></button></div>
+    <div class="card"><div class="icon-box bg-green"><i class="fas fa-utensils"></i></div><span class="tag">Nutrition</span><h3>Eat Healthy</h3><p>Keep your body strong.</p><button class="card-link js-view-detail" data-id="4">View details <i class="fas fa-arrow-right"></i></button></div>
+    <div class="card"><div class="icon-box bg-pink"><i class="fas fa-users"></i></div><span class="tag">Social</span><h3>Connect with Others</h3><p>Sharing can relieve stress.</p><button class="card-link js-view-detail" data-id="5">View details <i class="fas fa-arrow-right"></i></button></div>
+    <div class="card"><div class="icon-box bg-orange"><i class="fas fa-tasks"></i></div><span class="tag">Time</span><h3>Manage Time</h3><p>Plan your day.</p><button class="card-link js-view-detail" data-id="6">View details <i class="fas fa-arrow-right"></i></button></div>
+    <div class="card"><div class="icon-box bg-teal"><i class="fas fa-palette"></i></div><span class="tag">Hobbies</span><h3>Pursue Passions</h3><p>Recharge your energy.</p><button class="card-link js-view-detail" data-id="7">View details <i class="fas fa-arrow-right"></i></button></div>
+    <div class="card"><div class="icon-box bg-red"><i class="fas fa-user-nurse"></i></div><span class="tag">Professional</span><h3>Seek Support</h3><p>Talk to a therapist.</p><button class="card-link js-view-detail" data-id="8">View details <i class="fas fa-arrow-right"></i></button></div>
+</div>
+        </div>
+    </section>
+
+    <!-- BANNER -->
+    <section class="banner-blue">
+        <div class="container">
+            <h2>Ready for Change?</h2>
+            <p>Start your journey today.</p>
+            <a href="javascript:void(0)" onclick="batDauKiemTra()" class="btn btn-white">Check Now</a>
+        </div>
+    </section>
+
+    <!-- CONTACT SECTION -->
+    <section class="section" id="contact">
+        <div class="container">
+            <div class="section-header"><h2>Get in Touch</h2><p>Have questions or feedback? We'd love to hear from you!</p></div>
+            <div style="max-width: 700px; margin: 0 auto;">
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 30px; margin-bottom: 40px;">
+                    <div class="contact-info">
+                        <div class="contact-info-item">
+                            <div style="width: 50px; height: 50px; background: linear-gradient(135deg, #3B82F6, #1D4ED8); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-size: 24px; margin-bottom: 15px;">
+                                <i class="fas fa-envelope"></i>
+                            </div>
+                            <h4 style="margin: 0 0 8px 0; color: #1F2937; font-size: 16px; font-weight: 600;">Email</h4>
+                            <p style="margin: 0; color: var(--text-gray); font-size: 14px;">pokum3@gmail.com</p>
+                        </div>
+                        <div class="contact-info-item" style="margin-top: 25px;">
+                            <div style="width: 50px; height: 50px; background: linear-gradient(135deg, #06B6D4, #0369A1); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-size: 24px; margin-bottom: 15px;">
+                                <i class="fas fa-phone"></i>
+                            </div>
+                            <h4 style="margin: 0 0 8px 0; color: #1F2937; font-size: 16px; font-weight: 600;">Phone</h4>
+                            <p style="margin: 0; color: var(--text-gray); font-size: 14px;">0899877515</p>
+                        </div>
+                        <div class="contact-info-item" style="margin-top: 25px;">
+                            <div style="width: 50px; height: 50px; background: linear-gradient(135deg, #F59E0B, #D97706); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-size: 24px; margin-bottom: 15px;">
+                                <i class="fas fa-map-marker-alt"></i>
+                            </div>
+                            <h4 style="margin: 0 0 8px 0; color: #1F2937; font-size: 16px; font-weight: 600;">Address</h4>
+                            <p style="margin: 0; color: var(--text-gray); font-size: 14px;">FPT University DaNang<br>Ngu Hanh Son, Da Nang city</p>
+                        </div>
+                    </div>
+
+                    <form id="contactForm" style="display: flex; flex-direction: column; gap: 15px;">
+                        <input type="text" id="contactName" placeholder="Your Name" required style="padding: 12px; border: 2px solid #E5E7EB; border-radius: 8px; font-size: 14px; font-family: inherit; transition: all 0.3s ease;">
+                        <input type="email" id="contactEmail" placeholder="Your Email" required style="padding: 12px; border: 2px solid #E5E7EB; border-radius: 8px; font-size: 14px; font-family: inherit; transition: all 0.3s ease;">
+                        <select id="contactSubject" required style="padding: 12px; border: 2px solid #E5E7EB; border-radius: 8px; font-size: 14px; font-family: inherit; transition: all 0.3s ease; color: var(--text-gray);">
+                            <option value="">Select Subject</option>
+                            <option value="general">General Inquiry</option>
+                            <option value="feedback">Feedback</option>
+                            <option value="suggestion">Suggestion</option>
+                            <option value="partnership">Partnership</option>
+                            <option value="support">Technical Support</option>
+                        </select>
+                        <textarea id="contactMessage" placeholder="Your Message..." required rows="5" style="padding: 12px; border: 2px solid #E5E7EB; border-radius: 8px; font-size: 14px; font-family: inherit; resize: vertical; transition: all 0.3s ease;"></textarea>
+                        <button type="button" onclick="submitContactForm()" class="btn btn-yellow" style="align-self: flex-start; margin-top: 10px;">Send Message <i class="fas fa-paper-plane" style="margin-left: 8px;"></i></button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Chat widget (added recently) -->
+    <div class="chat-widget">
+        <!-- Chat toggle button -->
+        <button id="chatToggleBtn" class="chat-toggle-btn">
+            <i class="fas fa-comment-dots"></i>
+        </button>
+
+        <!-- Khung chat -->
+        <div class="chat-box" id="chatBox">
+            <div class="chat-header">
+                <div style="display:flex; align-items:center; gap:10px;">
+                    <div class="bot-avatar"><i class="fas fa-robot"></i></div>
+                    <div>
+                        <h4 style="margin:0; font-size:16px;">StressCheck Assistant</h4>
+                        <span style="font-size:12px; opacity:0.8;">Always listening</span>
+                    </div>
+                </div>
+                <button id="chatCloseBtn" style="background:none; color:white; font-size:18px;"><i class="fas fa-times"></i></button>
+            </div>
+            
+            <div class="chat-body" id="chatBody">
+                <div class="message bot-message">
+                    Hello! I'm the StressCheck virtual assistant. How can I help you?
+                    <br><br>
+                    <i>Hint: type "stress", "check", or "advice".</i>
+                </div>
+            </div>
+
+            <div class="chat-footer">
+                <input type="text" id="chatInput" placeholder="Type your message..." autocomplete="off">
+                <button id="chatSendBtn"><i class="fas fa-paper-plane"></i></button>
+            </div>
+        </div>
+    </div>
+
+    <!-- CHOICE MODAL: Sound Chill, Breathing Guide, or Quiz -->
+    <div class="modal-overlay" id="choiceModal">
+        <div class="modal-box" style="max-width: 700px;">
+            <div class="close-btn" onclick="closeChoiceModal()">&times;</div>
+            <div style="text-align: center;">
+                <h2 class="modal-title" style="margin-bottom: 10px;">Choose Your Path</h2>
+                <p class="modal-desc" style="margin-bottom: 30px;">How would you like to relax today?</p>
+                <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 20px;">
+                    <!-- Sound Chill Option -->
+                    <div class="choice-card" onclick="goToSound()" style="cursor: pointer;">
+                        <div class="choice-icon" style="background: linear-gradient(135deg, #06B6D4, #0D9488); color: white;">
+                            <i class="fas fa-music" style="font-size: 32px;"></i>
+                        </div>
+                        <h3 style="font-size: 18px; font-weight: 700; margin: 15px 0 5px 0; color: #1F2937;">Sound Chill</h3>
+                        <p style="color: var(--text-gray); font-size: 14px; line-height: 1.5;">Listen to calming ambient sounds</p>
+                    </div>
+                    <!-- Breathing Guide Option -->
+                    <div class="choice-card" onclick="goToBreathing()" style="cursor: pointer;">
+                        <div class="choice-icon" style="background: linear-gradient(135deg, #06B6D4, #14B8A6); color: white;">
+                            <i class="fas fa-wind" style="font-size: 32px;"></i>
+                        </div>
+                        <h3 style="font-size: 18px; font-weight: 700; margin: 15px 0 5px 0; color: #1F2937;">Breathing Guide</h3>
+                        <p style="color: var(--text-gray); font-size: 14px; line-height: 1.5;">Follow guided breathing exercises with video</p>
+                    </div>
+                    <!-- Quiz Option -->
+                    <div class="choice-card" onclick="goToQuiz()" style="cursor: pointer;">
+                        <div class="choice-icon" style="background: linear-gradient(135deg, #F59E0B, #DC2626); color: white;">
+                            <i class="fas fa-poll-h" style="font-size: 32px;"></i>
+                        </div>
+                        <h3 style="font-size: 18px; font-weight: 700; margin: 15px 0 5px 0; color: #1F2937;">Stress Quiz</h3>
+                        <p style="color: var(--text-gray); font-size: 14px; line-height: 1.5;">Assess your current stress level</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL POPUP -->
+    <div class="modal-overlay" id="detailModal">
+        <div class="modal-box">
+            <div class="close-btn" onclick="closeModal()">&times;</div>
+            <div id="modalHeaderContent"></div>
+            <h2 class="modal-title" id="modalTitle">Title</h2>
+            <p class="modal-desc" id="modalDesc">Description</p>
+            <div class="steps-title">How to Do It:</div>
+            <div id="modalStepsList"></div>
+        </div>
+    </div>
+
+    <!-- MAIN SCRIPT (Popup Handler, Login, AND CHATBOX) -->
+    <script>
+
+        // 1. DATA AND POPUP HANDLER
+                // "Challenges" section is now static (no click needed).
+        
+                // DETAILED QUICK TIPS DATA
+                const quickTipsData = {
+                    1: { title: "Sudden Pressure", tips: ["Deep breathing technique 4-7-8: Breathe in 4, hold 7, exhale 8 counts", "Take a 10-minute walk outside, feel fresh air", "Listen to relaxing music or favorite podcast", "Call a friend or family member to share"] },
+                    2: { title: "Exams & Deadlines", tips: ["Don't cram the night before exams - stress increases", "Sleep 7-8 hours the night before exam", "Trust the knowledge you've learned", "Eat light breakfast before exam, drink enough water"] },
+                    3: { title: "Daily", tips: ["Start day with positive thoughts", "Keep a journal for 5-10 minutes at night", "Smile, chat and socialize at least 15 minutes daily", "Do light exercise like yoga or walking"] },
+                    4: { title: "Sleep Troubles", tips: ["Turn off phone 30-60 minutes before bed", "Keep room dark and cool (15-18°C)", "Meditate 10 minutes or listen to music before bed", "Drink warm water (warm milk, chamomile tea)"] },
+                    5: { title: "Work/Studies", tips: ["Break big tasks into smaller parts", "Take 5-10 minute break after 50-60 minutes of work", "Avoid comparing yourself with others", "Focus on 1 task, turn off notifications"] },
+                    6: { title: "Relationships", tips: ["Meet friends at least 1-2 times per week", "Share your true feelings with trusted people", "Listen to family advice", "Join groups or clubs with shared interests"] }
+                };
+
+                // FUNCTION TO DISPLAY QUICK TIPS
+                function showQuickTip(id) {
+                    const data = quickTipsData[id];
+                    if(data) {
+                        document.getElementById('modalHeaderContent').innerHTML = `<span class="modal-header-tag">Quick Tip</span>`;
+                        document.getElementById('modalTitle').innerText = data.title;
+                        document.getElementById('modalDesc').innerText = "";
+                        document.getElementById('modalStepsList').innerHTML = data.tips.map((tip, i) => `<div class="step-item"><div class="step-number">${i+1}</div><div class="step-text">${tip}</div></div>`).join('');
+                        document.getElementById('detailModal').classList.add('active');
+                    }
+                }
+
+        const tipsData = {
+            1: { title: "Regular Exercise", tag: "Physical", desc: "Exercise helps release endorphins - natural happiness hormones. Reduce stress from the first workout.", steps: ["Exercise 30 min/day, at least 3-4 times/week", "Choose your favorite sport", "Walk outdoors or in parks", "Exercise with friends for motivation"] },
+            2: { title: "Meditation & Relaxation", tag: "Mental", desc: "Meditation calms the mind, reduces anxiety, increases focus. Can start from 5-10 minutes daily.", steps: ["Sit calmly 10 minutes, focus on breathing", "Try meditation apps like Calm, Headspace", "Listen to meditation music from Spotify or YouTube", "Practice mindfulness in daily activities"] },
+            3: { title: "Get Enough Sleep", tag: "Sleep", desc: "Quality sleep is the foundation of mental health. Lack of sleep doubles stress.", steps: ["Sleep 7-8 hours every night regularly", "Turn off phone and TV 30 minutes before bed", "Keep bedroom dark and cool (16-18°C)", "Sleep and wake up at same time daily"] },
+            4: { title: "Eat Healthy", tag: "Nutrition", desc: "Good food helps improve mood. Avoid too much caffeine and fast food with high sugar.", steps: ["Reduce sugar, replace with fresh fruits", "Eat green vegetables, especially leafy greens", "Drink 2-3 liters of water daily", "Add Omega-3 from fish, nuts, or cold-pressed oil"] },
+            5: { title: "Social Connection", tag: "Social", desc: "Connecting with others reduces loneliness and stress. Sharing feelings with friends is very important.", steps: ["Meet friends at least 1-2 times per week", "Join clubs or interest groups", "Have intimate conversations with family", "Listen to and support others"] },
+            6: { title: "Time Management", tag: "Management", desc: "Good time management helps you feel in control. Reduces feeling overwhelmed.", steps: ["Make To-Do List for each day or week", "Prioritize 3-5 most important tasks", "Break big projects into smaller steps", "Learn to say 'No' to unnecessary requests"] },
+            7: { title: "Pursue Hobbies", tag: "Interests", desc: "Spending time on things you love regenerates energy and improves mood.", steps: ["Spend 30 min-1 hour daily on hobbies", "Learn new skills (drawing, music, embroidery...)", "Read books, manga, or favorite stories", "Watch movies, play games or other relaxing activities"] },
+            8: { title: "Seek Support", tag: "Professional", desc: "Don't hesitate to seek help from experts. That's a sign of strength, not weakness.", steps: ["See a doctor or professional psychologist", "Contact counseling office or mental health center", "Join support groups or communities", "Share feelings with trusted family members"] },
+            9: { title: "Listen to Relaxing Music", tag: "Emotion", desc: "Music has the power to heal the mind. Slow music lowers heart rate and reduces anxiety.", steps: ["Choose calm, ambient, or classical music", "Listen 30 minutes daily, especially in evening", "Wear headphones, turn off phone and relax", "Create your own favorite music playlist"] },
+            10: { title: "Connect with Nature", tag: "Nature", desc: "Time outdoors reduces stress instantly. Green spaces have effects similar to yoga.", steps: ["Walk in parks at least 20-30 min daily", "Grow plants at home or on balcony", "Sit under trees, enjoy natural scenery", "Travel to natural places on weekends"] },
+            11: { title: "Keep a Journal", tag: "Creative", desc: "Journaling helps release accumulated emotions. Makes the mind lighter.", steps: ["Write 10-15 minutes daily, 3-5 times/week", "Don't worry about spelling or grammar, write honestly", "Write about feelings, thoughts, or daily events", "Can use paper notebook or digital notes app"] },
+            12: { title: "Self-Care", tag: "Relaxation", desc: "Love yourself matters. Home spa is an affordable way to reward yourself.", steps: ["Take hot bath 15-20 minutes to relax muscles", "Gently massage face, neck, or feet", "Use face masks or moisturizing cream", "Smell natural fragrances like essential oils"] }
+        };
+        const modal = document.getElementById('detailModal');
+        const btns = document.querySelectorAll('.js-view-detail');
+        const mTitle = document.getElementById('modalTitle'), mDesc = document.getElementById('modalDesc'), mSteps = document.getElementById('modalStepsList'), mHeader = document.getElementById('modalHeaderContent');
+
+        btns.forEach(btn => btn.addEventListener('click', function() {
+            const data = tipsData[this.getAttribute('data-id')];
+            if(data) {
+                mHeader.innerHTML = `<span class="modal-header-tag">${data.tag}</span>`;
+                mTitle.innerText = data.title;
+                mDesc.innerText = data.desc;
+                mSteps.innerHTML = data.steps.map((step, i) => `<div class="step-item"><div class="step-number">${i+1}</div><div class="step-text">${step}</div></div>`).join('');
+                modal.classList.add('active');
+            }
+        }));
+        function closeModal() { modal.classList.remove('active'); }
+        modal.addEventListener('click', e => { if(e.target === modal) closeModal(); });
+
+        // 2. HANDLE USER LOGIN
+        document.addEventListener('DOMContentLoaded', function() {
+            const userStr = localStorage.getItem('currentUser');
+            if (userStr) {
+                const user = JSON.parse(userStr);
+                const loginBtn = document.getElementById('headerLoginBtn');
+                const logoutArea = document.getElementById('logoutArea');
+                if (loginBtn) {
+                    loginBtn.innerHTML = `<i class="fas fa-user"></i> Hello, ${user.name}`;
+                    loginBtn.style.backgroundColor = 'white';
+                    loginBtn.style.color = '#1F2937';
+                    loginBtn.style.border = '2px solid #E5E7EB';
+                    loginBtn.href = '#';
+                }
+                if (logoutArea) {
+                    logoutArea.innerHTML = `
+                        <button onclick="logoutSystem()" class="btn" style="background:#FEE2E2; color:#EF4444; margin-left:10px; height: 48px; width: 48px; padding:0; display:flex; align-items:center; justify-content:center; border-radius:50%;" title="Logout">
+                            <i class="fas fa-sign-out-alt"></i>
+                        </button>
+                    `;
+                }
+            }
+        });
+
+        // helper functions for custom messages
+        function showAlert(message) {
+            const overlay = document.createElement('div');
+            overlay.className = 'alert-overlay';
+            overlay.innerHTML = `
+                <div class="alert-box">
+                    <h3>StressCheck says</h3>
+                    <p>${message}</p>
+                    <button class="alert-button">OK</button>
+                </div>
+            `;
+            document.body.appendChild(overlay);
+            overlay.querySelector('.alert-button').addEventListener('click', () => overlay.remove());
+        }
+        
+        function showConfirm(message) {
+            return new Promise(resolve => {
+                const overlay = document.createElement('div');
+                overlay.className = 'alert-overlay';
+                overlay.innerHTML = `
+                    <div class="alert-box">
+                        <h3>StressCheck says</h3>
+                        <p>${message}</p>
+                        <div style="margin-top:20px; display:flex; justify-content:center; gap:20px;">
+                            <button class="alert-button ok" id="confirmOk">OK</button>
+                            <button class="alert-button cancel" id="confirmCancel">Cancel</button>
+                        </div>
+                    </div>
+                `;
+                document.body.appendChild(overlay);
+                overlay.querySelector('#confirmOk').addEventListener('click', () => { overlay.remove(); resolve(true); });
+                overlay.querySelector('#confirmCancel').addEventListener('click', () => { overlay.remove(); resolve(false); });
+            });
+        }
+
+        function logoutSystem() {
+            showConfirm('Are you sure you want to logout?').then(ok => {
+                if(ok) {
+                    localStorage.removeItem('currentUser');
+                    window.location.reload();
+                }
+            });
+        }
+
+        function batDauKiemTra() {
+            const user = localStorage.getItem('currentUser');
+            if (user) {
+                // Show choice modal
+                document.getElementById('choiceModal').classList.add('active');
+            } else {
+                showAlert('You need to login to take this stress check!');
+                setTimeout(() => window.location.href = 'login.html', 1500);
+            }
+        }
+
+        function goToSound() {
+            window.location.href = 'sound_chill.html';
+        }
+
+        function goToBreathing() {
+            window.location.href = 'breathing_guide.html';
+        }
+
+        function goToQuiz() {
+            window.location.href = 'quiz.html';
+        }
+
+        function closeChoiceModal() {
+            document.getElementById('choiceModal').classList.remove('active');
+        }
+
+        function submitContactForm() {
+            const name = document.getElementById('contactName').value.trim();
+            const email = document.getElementById('contactEmail').value.trim();
+            const subject = document.getElementById('contactSubject').value;
+            const message = document.getElementById('contactMessage').value.trim();
+
+            if (!name || !email || !subject || !message) {
+                showAlert('Please fill in all fields!');
+                return;
+            }
+
+            // Validate email format
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailRegex.test(email)) {
+                showAlert('Please enter a valid email address!');
+                return;
+            }
+
+            // Show success message
+            showAlert(`Thank you for your message, ${name}! We'll get back to you soon. 😊`);
+
+            // Clear form
+            document.getElementById('contactForm').reset();
+
+            // Optional: Send to server (if backend is available)
+            // fetch('send-contact.php', {
+            //     method: 'POST',
+            //     headers: { 'Content-Type': 'application/json' },
+            //     body: JSON.stringify({ name, email, subject, message })
+            // }).then(r => r.json()).then(data => console.log(data));
+        }
+
+        // automatically open choice modal if requested via query parameter
+        (function() {
+            const urlParams = new URLSearchParams(window.location.search);
+            if (urlParams.get('startModal') === '1') {
+                batDauKiemTra();
+            }
+        })();
+
+        // Close choice modal when clicking outside
+        document.getElementById('choiceModal').addEventListener('click', e => {
+            if(e.target === document.getElementById('choiceModal')) closeChoiceModal();
+        });
+
+        // ============================================
+        // 3. CHATBOX AUTO-REPLY LOGIC (NEW)
+        // ============================================
+        const chatToggleBtn = document.getElementById('chatToggleBtn');
+        const chatBox = document.getElementById('chatBox');
+        const chatCloseBtn = document.getElementById('chatCloseBtn');
+        const chatInput = document.getElementById('chatInput');
+        const chatSendBtn = document.getElementById('chatSendBtn');
+        const chatBody = document.getElementById('chatBody');
+
+        if(chatToggleBtn) {
+            chatToggleBtn.addEventListener('click', () => {
+                chatBox.classList.toggle('active');
+                if (chatBox.classList.contains('active')) chatInput.focus();
+            });
+
+            chatCloseBtn.addEventListener('click', () => {
+                chatBox.classList.remove('active');
+            });
+
+            chatSendBtn.addEventListener('click', sendMessage);
+            chatInput.addEventListener('keypress', (e) => {
+                if (e.key === 'Enter') sendMessage();
+            });
+        }
+
+        function sendMessage() {
+            const text = chatInput.value.trim();
+            if (text === "") return;
+
+            // User message
+            addMessage(text, 'user');
+            chatInput.value = '';
+
+            // Bot typing effect
+            showTyping();
+            setTimeout(() => {
+                removeTyping();
+                const botResponse = getBotResponse(text);
+                addMessage(botResponse, 'bot');
+            }, 800); // Trả lời sau 0.8s
+        }
+
+        function addMessage(text, sender) {
+            const div = document.createElement('div');
+            div.classList.add('message');
+            div.classList.add(sender === 'user' ? 'user-message' : 'bot-message');
+            div.innerHTML = text;
+            chatBody.appendChild(div);
+            chatBody.scrollTop = chatBody.scrollHeight;
+        }
+
+        let typingDiv;
+        function showTyping() {
+            typingDiv = document.createElement('div');
+            typingDiv.classList.add('message', 'bot-message');
+            typingDiv.style.fontStyle = 'italic';
+            typingDiv.style.color = '#9CA3AF';
+            typingDiv.innerText = 'Typing...';
+            chatBody.appendChild(typingDiv);
+            chatBody.scrollTop = chatBody.scrollHeight;
+        }
+
+        function removeTyping() {
+            if (typingDiv) typingDiv.remove();
+        }
+
+        // KỊCH BẢN TỰ ĐỘNG TRẢ LỜI CỦA BOT
+        function getBotResponse(input) {
+            input = input.toLowerCase();
+
+            // === GREETINGS ===
+            if (input.includes('chào') || input.includes('hi') || input.includes('hello') || input.includes('xin chào') || input.includes('hey') || input.includes('halo') || input.includes('hej') || input.includes('hey')) {
+                const greetings = [
+                    "Hello! Hope you're having a good day. How can I assist you?",
+                    "Hi there! I'm here to listen if you need to talk 😊",
+                    "Hey! Glad you're here. What can I do for you?",
+                    "Hello! Nice to meet you. How can I help?",
+                    "Hope you're doing well! I'm ready to listen 👂"
+                ];
+                return greetings[Math.floor(Math.random() * greetings.length)];
+            }
+            
+            // === NEGATIVE EMOTIONS ===
+            if (input.includes('buồn') || input.includes('chán') || input.includes('mệt') || input.includes('khóc') || input.includes('tuyệt vọng') || input.includes('hoán loạn') || input.includes('uất chí') || input.includes('thất vọng') || input.includes('chán nản') || input.includes('đau lòng') || input.includes('tức') || input.includes('giận')) {
+                const sadResponses = [
+                    "It sounds like you're feeling low. Take a deep breath and try to relax. Would you like to see some <a href='#tips' style='color:#0D9488; font-weight:bold;'>stress relief tips</a>?",
+                    "I'm here to listen. What's making you feel this way? Maybe we can work through it together.",
+                    "You seem to be going through a tough time. Self-care is important; consider checking out some <a href='#tips' style='color:#0D9488; font-weight:bold;'>stress reducing strategies</a>."
+                ];
+                return sadResponses[Math.floor(Math.random() * sadResponses.length)];
+            }
+
+            // === STRESS ===
+            if (input.includes('stress') || input.includes('căng thẳng') || input.includes('áp lực') || input.includes('choáng') || input.includes('quá tải') || input.includes('overwhelm') || input.includes('overwhelmed') || input.includes('sớm') || input.includes('vòng quay')) {
+                const stressResponses = [
+                    "I understand how that feels. You can take our quick stress quiz to see where you stand.<br><br><a href='javascript:void(0)' onclick='batDauKiemTra()' style='color:#0D9488; font-weight:bold;'>👉 Start the quiz</a>",
+                    "Stress is normal, but manageable. Try the quiz to identify what help you might need.<br><br><a href='javascript:void(0)' onclick='batDauKiemTra()' style='color:#0D9488; font-weight:bold;'>👉 Take the test now</a>",
+                    "Too much stress can affect your health. Take my quiz to assess your level and find ways to reduce it.<br><a href='javascript:void(0)' onclick='batDauKiemTra()' style='color:#0D9488; font-weight:bold;'>👉 Begin</a>"
+                ];
+                return stressResponses[Math.floor(Math.random() * stressResponses.length)];
+            }
+
+            // === QUIZ ===
+            if (input.includes('kiểm tra') || input.includes('quiz') || input.includes('test') || input.includes('bài') || input.includes('câu hỏi') || input.includes('trắc nghiệm') || input.includes('exam') || input.includes('đề')) {
+                const quizResponses = [
+                    "The stress quiz has 5 quick questions to help gauge your level.<br><br><a href='javascript:void(0)' onclick='batDauKiemTra()' style='color:#0D9488; font-weight:bold;'>👉 Take it now</a>",
+                    "Want to check your stress level? Great! It only takes a few minutes.<br><a href='javascript:void(0)' onclick='batDauKiemTra()' style='color:#0D9488; font-weight:bold;'>👉 Start quiz</a>",
+                    "Ready? The quiz will help you understand your mood better.<br><a href='javascript:void(0)' onclick='batDauKiemTra()' style='color:#0D9488; font-weight:bold;'>👉 Go ahead</a>"
+                ];
+                return quizResponses[Math.floor(Math.random() * quizResponses.length)];
+            }
+
+            // === STUDY ISSUES ===
+            if (input.includes('học') || input.includes('bài') || input.includes('deadline') || input.includes('kỳ thi') || input.includes('thi') || input.includes('tập trung') || input.includes('ghi nhớ') || input.includes('project') || input.includes('bài tập') || input.includes('homework') || input.includes('kiểm tra') || input.includes('kỳ kiểm tra')) {
+                const studyResponses = [
+                    "Academic pressure affects many people. Try:<br>- Breaking tasks into small pieces<br>- Starting early and avoiding cramming<br>- Taking regular breaks<br>- Or check your stress level: <a href='javascript:void(0)' onclick='batDauKiemTra()' style='color:#0D9488; font-weight:bold;'>Take quiz</a>",
+                    "Effective studying needs a plan. Don't overwork. You can:<br>- Make a clear schedule<br>- Divide material into chunks<br>- Review regularly<br>- Trust your preparation"
+                ];
+                return studyResponses[Math.floor(Math.random() * studyResponses.length)];
+            }
+
+            // === TIME MANAGEMENT ===
+            if (input.includes('thời gian') || input.includes('bận rộn') || input.includes('không kịp') || input.includes('quản lý') || input.includes('bận') || input.includes('jammed') || input.includes('rush') || input.includes('vội')) {
+                const timeResponses = [
+                    "Good time management can reduce stress a lot. You might:<br>- Write a to-do list<br>- Prioritize important tasks<br>- Learn to say 'no'<br>- Reserve time for yourself",
+                    "Feeling overwhelmed is a sign to reorganize. Try:<br>- Listing all tasks<br>- Picking top three priorities<br>- Dropping or postponing nonessential items<br>- Leaving space to breathe"
+                ];
+                return timeResponses[Math.floor(Math.random() * timeResponses.length)];
+            }
+
+            // === HEALTH / SLEEP ===
+            if (input.includes('ngủ') || input.includes('mất ngủ') || input.includes('mệt') || input.includes('sức khỏe') || input.includes('bệnh') || input.includes('đau') || input.includes('mỏi') || input.includes('energy') || input.includes('tired') || input.includes('exhausted')) {
+                const healthResponses = [
+                    "Quality sleep is critical for mental health! Aim for:<br>- 7-8 hours per night<br>- Turning off devices 30 minutes before bed<br>- A dark, cool room<br>- Consistent sleep schedule",
+                    "Insomnia often signals stress. You can:<br>- Exercise 30 minutes daily<br>- Avoid caffeine at night<br>- Try meditation before sleep<br>- Keep your bedroom clean and comfy"
+                ];
+                return healthResponses[Math.floor(Math.random() * healthResponses.length)];
+            }
+
+            // === SOCIAL / FRIENDSHIP ===
+            if (input.includes('bạn bè') || input.includes('cô đơn') || input.includes('nhớ') || input.includes('mối quan hệ') || input.includes('gặp gỡ') || input.includes('xã hội') || input.includes('lonely') || input.includes('isolated') || input.includes('relationships')) {
+                const socialResponses = [
+                    "Humans are social creatures. Connecting with others helps reduce stress:<br>- Meet friends often<br>- Join group activities<br>- Call your family<br>- Participate in clubs or interest groups",
+                    "Loneliness can increase stress. Try:<br>- Reaching out to friends<br>- Joining hobby groups<br>- Talking to family<br>- Engaging in community events"
+                ];
+                return socialResponses[Math.floor(Math.random() * socialResponses.length)];
+            }
+
+            // === FINANCE ===
+            if (input.includes('tiền') || input.includes('tài chính') || input.includes('học phí') || input.includes('lương') || input.includes('nợ') || input.includes('money') || input.includes('budget') || input.includes('chi tiêu')) {
+                const financeResponses = [
+                    "Money issues can be stressful. You might:<br>- Make a budget<br>- Track spending<br>- Look for ways to earn more<br>- Ask a trusted adult or financial expert for advice",
+                    "Worrying about money is normal. Important things include:<br>- Facing the issue, not avoiding it<br>- Working with family<br>- Seeking extra income if needed<br>- Planning your savings"
+                ];
+                return financeResponses[Math.floor(Math.random() * financeResponses.length)];
+            }
+
+            // === SUPPORT / COUNSELING ===
+            if (input.includes('tư vấn') || input.includes('giúp') || input.includes('hỗ trợ') || input.includes('chuyên gia') || input.includes('bác sĩ') || input.includes('tâm lý') || input.includes('counselor') || input.includes('therapist') || input.includes('support')) {
+                const supportResponses = [
+                    "Seeking help is a sign of strength! You can:<br>- See a psychologist<br>- Contact your school's counseling center<br>- Call a mental health hotline<br>- Share with someone you trust",
+                    "Don't hesitate to ask for support. Professionals can:<br>- Listen to you<br>- Help find solutions<br>- Teach coping skills<br>- Support your recovery journey"
+                ];
+                return supportResponses[Math.floor(Math.random() * supportResponses.length)];
+            }
+
+            // === EXERCISE / ACTIVITY ===
+            if (input.includes('tập') || input.includes('chạy') || input.includes('yoga') || input.includes('thể dục') || input.includes('vận động') || input.includes('sport') || input.includes('exercise') || input.includes('fitness') || input.includes('gym') || input.includes('aerobic')) {
+                const exerciseResponses = [
+                    "Physical activity is great for mood! You could:<br>- Do 30 minutes at the gym<br>- Walk in nature<br>- Play your favorite sport<br>- Try yoga or meditation",
+                    "Exercise releases endorphins – the happy hormone. Try:<br>- Starting with light activity<br>- Choosing something you enjoy<br>- Working out with friends<br>- Staying consistent"
+                ];
+                return exerciseResponses[Math.floor(Math.random() * exerciseResponses.length)];
+            }
+
+            // === MEDITATION / RELAX ===
+            if (input.includes('thiền') || input.includes('thư giãn') || input.includes('hít thở') || input.includes('yoga') || input.includes('tĩnh tâm') || input.includes('meditation') || input.includes('breathing') || input.includes('relax') || input.includes('calm')) {
+                const relaxResponses = [
+                    "Relaxation is a key stress-reliever! Try:<br>- 10 minutes of meditation each morning<br>- Deep breathing exercises (4-7-8 technique)<br>- Listening to calming music<br>- Practicing yoga or pilates",
+                    "Breathing techniques can calm your mind instantly. Try:<br>- Inhaling for 4 counts<br>- Holding for 7<br>- Exhaling slowly for 8<br>- Repeat 4–5 times"
+                ];
+                return relaxResponses[Math.floor(Math.random() * relaxResponses.length)];
+            }
+
+            // === FOOD / NUTRITION ===
+            if (input.includes('ăn') || input.includes('uống') || input.includes('thức ăn') || input.includes('dinh dưỡng') || input.includes('đồ ăn') || input.includes('food') || input.includes('nutrition') || input.includes('diet')) {
+                const foodResponses = [
+                    "Healthy eating also affects mood. You should:<br>- Eat plenty of vegetables<br>- Cut down on sugar and caffeine<br>- Drink enough water each day<br>- Add Omega-3 sources like fish and seeds",
+                    "Good food = good mood. Prioritize:<br>- Adequate protein (eggs, beans, meat)<br>- Fresh fruits and vegetables<br>- Whole grains<br>- Water instead of sugary drinks"
+                ];
+                return foodResponses[Math.floor(Math.random() * foodResponses.length)];
+            }
+
+            // === REGISTER ===
+            if (input.includes('register') || input.includes('account') || input.includes('sign up')) {
+                const registerResponses = [
+                    "You can create a free account to save quiz results and track progress.<br><a href='register.html' style='color:#0D9488; font-weight:bold;'>👉 Go to registration</a>",
+                    "Want to keep your results? Sign up now! It's free and easy.<br><a href='register.html' style='color:#0D9488; font-weight:bold;'>👉 Register now</a>"
+                ];
+                return registerResponses[Math.floor(Math.random() * registerResponses.length)];
+            }
+            
+            // === LOGIN ===
+            if (input.includes('login') || input.includes('sign in')) {
+                const loginResponses = [
+                    "Have an account? Log in to access all features.<br><a href='login.html' style='color:#0D9488; font-weight:bold;'>👉 Log in here</a>",
+                    "Want to review past results? Please log in.<br><a href='login.html' style='color:#0D9488; font-weight:bold;'>👉 Login</a>"
+                ];
+                return loginResponses[Math.floor(Math.random() * loginResponses.length)];
+            }
+
+            // === THANKS ===
+            if (input.includes('cảm ơn') || input.includes('thanks') || input.includes('tks') || input.includes('thấy tốt') || input.includes('ok') || input.includes('được')) {
+                const thanks = [
+                    "You're welcome! Remember to take care of yourself. ❤️",
+                    "My pleasure! Ask me anything else if you like.",
+                    "You're doing great! I'm always here to help. 😊",
+                    "Happy to assist! Keep up the good work! 💪"
+                ];
+                return thanks[Math.floor(Math.random() * thanks.length)];
+            }
+
+            // === MOTIVATION ===
+            if (input.includes('động lực') || input.includes('cảm hứng') || input.includes('khích lệ') || input.includes('có thể') || input.includes('tự tin') || input.includes('motivation') || input.includes('encourage') || input.includes('confidence')) {
+                const motivation = [
+                    "You can do it! I believe in you! 💪",
+                    "Each day is a new opportunity. Keep going!",
+                    "You're already amazing. Keep shining!",
+                    "Nothing is impossible. Just take the first step!",
+                    "Remember: you're stronger than you think! 🌟"
+                ];
+                return motivation[Math.floor(Math.random() * motivation.length)];
+            }
+
+            // === POSITIVE FEEDBACK ===
+            if (input.includes('tốt') || input.includes('hay') || input.includes('yêu') || input.includes('tuyệt') || input.includes('ok') || input.includes('great') || input.includes('awesome') || input.includes('amazing')) {
+                const positive = [
+                    "Glad to hear that! Keep up the positive vibes! 🌟",
+                    "That's wonderful! Stay positive!",
+                    "Awesome! Your good mood inspires me!"
+                ];
+                return positive[Math.floor(Math.random() * positive.length)];
+            }
+
+            // === ASK NAME / INFO ===
+            if (input.includes('who are you') || input.includes('your name') || input.includes('who') || input.includes('what are you')) {
+                const info = [
+                    "I'm the StressCheck Assistant – an AI bot designed to help you manage stress. Nice to meet you! 🤖",
+                    "I am your StressCheck Assistant, your companion on the stress-reduction journey!"
+                ];
+                return info[Math.floor(Math.random() * info.length)];
+            }
+
+            // === CONTACT / FEEDBACK ===
+            if (input.includes('liên hệ') || input.includes('phản hồi') || input.includes('đề nghị') || input.includes('góp ý') || input.includes('contact') || input.includes('feedback')) {
+                return "Thanks for your feedback! You can:<br>- Use the 'Contact' section on the site<br>- Email our team<br>- Share your thoughts directly with us";
+            }
+
+            // === EMPTY OR QUESTION ===
+            if (input.trim() === '' || input === '?') {
+                return "You can ask me about anything like stress, studying, friends, sleep...";
+            }
+
+            // Câu trả lời mặc định
+            const defaultResponses = [
+                "Sorry, I didn't quite catch that. You can ask about:<br>- 'take quiz'<br>- 'stress relief tips'<br>- 'how to manage time'<br>- 'mental health support'",
+                "Hmm, I'm not sure I understood. Try asking about: stress assessment, relaxation methods, time management, or any other topic."
+            ];
+            return defaultResponses[Math.floor(Math.random() * defaultResponses.length)];
+        }
+    </script>
+
+</body>
+</html>

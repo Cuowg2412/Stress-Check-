@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Breathing Guide - StressCheck</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            min-height: 100vh;
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(180deg,#e9fbff 0%, #f3fbf8 60%);
+            color: #03303a;
+            -webkit-font-smoothing:antialiased;
+        }
+
+        .breathing-container {
+            position: fixed; inset: 0; display: flex; align-items: center; justify-content: center;
+            padding: 40px; overflow: hidden;
+        }
+
+        /* Soft animated background shapes */
+        .bg-animation { position:absolute; inset:0; z-index:0; pointer-events:none; }
+        .circle { position:absolute; border-radius:50%; filter: blur(28px); opacity:0.14; }
+        .circle1 { width:520px; height:520px; background:#bfefff; top:-120px; right:-80px; animation: float 14s ease-in-out infinite; }
+        .circle2 { width:420px; height:420px; background:#dff7ea; bottom:-180px; left:-140px; animation: float 18s ease-in-out infinite 2s; }
+        @keyframes float { 0%,100%{transform:translateY(0)}50%{transform:translateY(40px)} }
+
+        /* Content card (frosted glass) */
+        .content { position:relative; z-index:10; width:100%; max-width:900px; margin:auto; display:flex; flex-direction:column; align-items:center; gap:18px; padding:36px; border-radius:20px;
+            background: linear-gradient(180deg, rgba(255,255,255,0.65), rgba(255,255,255,0.55)); box-shadow: 0 10px 40px rgba(6,22,23,0.08);
+            backdrop-filter: blur(8px); border: 1px solid rgba(6,22,23,0.04);
+        }
+
+        .breathing-title { font-size:28px; font-weight:700; color:#02343a; letter-spacing:0.6px; display:flex; align-items:center; gap:10px; }
+
+        .breathing-cycle { display:flex; gap:20px; align-items:center; justify-content:center; }
+        .cycle-item { display:flex; flex-direction:column; align-items:center; gap:8px; }
+        .cycle-number { width:56px; height:56px; display:flex; align-items:center; justify-content:center; border-radius:50%; background:rgba(3,52,58,0.06); color:#02444b; font-weight:700; }
+        .cycle-label { font-size:13px; color:#055; opacity:0.8; }
+
+        .breathing-circle { width:260px; height:260px; border-radius:50%; display:flex; align-items:center; justify-content:center; background: radial-gradient(circle at 30% 30%, rgba(6,182,212,0.06), rgba(13,148,136,0.02)); border: 2px solid rgba(3,68,77,0.06); transition:transform 0.35s ease; }
+        .breathing-circle.breathing { animation: breathe 10s ease-in-out infinite; }
+        @keyframes breathe { 0%{transform:scale(1); box-shadow:0 0 24px rgba(3,68,77,0.06)} 50%{transform:scale(1.22); box-shadow:0 0 48px rgba(3,68,77,0.12)} 100%{transform:scale(1); box-shadow:0 0 24px rgba(3,68,77,0.06)} }
+
+        .circle-text { text-align:center; }
+        .breath-state { font-size:20px; font-weight:700; color:#02444b; letter-spacing:1px; text-transform:uppercase; }
+        .breath-count { font-size:56px; font-weight:800; color:#0aa6b1; }
+
+        .session-title { font-size:15px; color:#054; opacity:0.85; margin-top:6px; }
+
+        .instructions { font-size:15px; color:#05373a; max-width:720px; line-height:1.7; margin-top:6px; opacity:0.95; }
+
+        /* Controls - frosted pill */
+        .controls-bottom { position:relative; z-index:12; display:flex; gap:12px; margin-top:8px; }
+        .control-btn { background:#0aa6b1; color:white; padding:12px 22px; border-radius:999px; border:none; font-weight:700; cursor:pointer; display:flex; gap:10px; align-items:center; box-shadow:0 8px 20px rgba(10,166,177,0.18); }
+        .control-btn-secondary { background:transparent; border:1px solid rgba(3,68,77,0.08); color:#034; padding:10px 18px; border-radius:999px; font-weight:700; }
+
+        /* Duration selector */
+        .duration-options { display:flex; gap:8px; align-items:center; }
+        .duration-btn { background:transparent; border:1px solid rgba(3,68,77,0.06); padding:8px 12px; border-radius:999px; color:#02444b; font-weight:700; cursor:pointer; }
+        .duration-btn.active { background:#0aa6b1; color:#fff; box-shadow:0 6px 18px rgba(10,166,177,0.12); }
+
+        .back-btn { position: absolute; top:18px; left:18px; z-index:15; background:rgba(255,255,255,0.6); border-radius:12px; padding:8px 10px; border:none; color:#023; box-shadow:0 4px 12px rgba(3,52,58,0.06); cursor:pointer; }
+
+        @media (max-width:768px){
+            .content{ padding:20px; gap:12px; }
+            .breathing-circle{ width:200px; height:200px; }
+            .breath-count{ font-size:44px; }
+            .breathing-title{ font-size:20px }
+            .cycle-number{ width:46px; height:46px }
+            .instructions{ font-size:14px; max-width:95%; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="breathing-container">
+    <!-- Animated Background -->
+    <div class="bg-animation">
+        <div class="circle circle1"></div>
+        <div class="circle circle2"></div>
+    </div>
+
+    <!-- Content -->
+    <div class="content">
+        <h1 class="breathing-title">
+            <i class="fas fa-wind"></i> Breathing Guide
+        </h1>
+
+        <div class="breathing-cycle">
+            <div class="cycle-item">
+                <div class="cycle-number">1</div>
+                <div class="cycle-label">Inhale (4s)</div>
+            </div>
+            <div class="cycle-item">
+                <div class="cycle-number">2</div>
+                <div class="cycle-label">Hold (7s)</div>
+            </div>
+            <div class="cycle-item">
+                <div class="cycle-number">3</div>
+                <div class="cycle-label">Exhale (8s)</div>
+            </div>
+        </div>
+
+        <div class="breathing-circle breathing" id="breathingCircle">
+            <div class="circle-text">
+                <div class="breath-state" id="breathState">Inhale</div>
+                <div class="breath-count" id="breathCount">4</div>
+            </div>
+        </div>
+
+        <p class="session-title" id="sessionLabel">5 Minutes Session</p>
+
+        <div class="instructions">
+            <p>Find a comfortable position and let your body relax. Follow the guide and breathe naturally. This technique helps reduce stress and anxiety instantly.</p>
+        </div>
+    </div>
+
+    <!-- Controls -->
+    <div class="controls-bottom" id="controlsBottom">
+        <div class="duration-options" id="durationOptions">
+            <button class="duration-btn" data-seconds="30">30s</button>
+            <button class="duration-btn" data-seconds="60">1m</button>
+            <button class="duration-btn active" data-seconds="180">3m</button>
+        </div>
+
+        <button class="control-btn" onclick="togglePlayPause()" id="playPauseBtn" title="Play/Pause">
+            <i class="fas fa-play" id="playIcon"></i>
+            <span id="playText">Start</span>
+        </button>
+        <button class="control-btn control-btn-secondary" onclick="resetSession()" title="Reset">
+            <i class="fas fa-redo"></i>
+            <span>Reset</span>
+        </button>
+    </div>
+
+    <!-- (instructions moved into .content) -->
+
+    <!-- Back Button -->
+    <button class="back-btn" onclick="goBack()" title="Back to Home">
+        <i class="fas fa-arrow-left"></i>
+    </button>
+</div>
+
+<script>
+    // Security check
+    if (!localStorage.getItem('currentUser')) {
+        window.location.href = 'login.html';
+    }
+
+    const breathingCircle = document.getElementById('breathingCircle');
+    const breathState = document.getElementById('breathState');
+    const breathCount = document.getElementById('breathCount');
+    const sessionLabel = document.getElementById('sessionLabel');
+    const playPauseBtn = document.getElementById('playPauseBtn');
+    const playIcon = document.getElementById('playIcon');
+    const playText = document.getElementById('playText');
+
+    let isPlaying = false;
+    let currentPhase = 0; // 0: inhale, 1: hold, 2: exhale
+    let breathInterval = null;
+    let timerInterval = null;
+    let timeRemaining = 180; // 3 minutes
+    let selectedDuration = 180; // default selected duration in seconds
+    let sessionStarted = false;
+    let phaseTimeRemaining = 0;
+
+    // 4-7-8 breathing technique
+    const phases = [
+        { name: 'Inhale', duration: 4 },
+        { name: 'Hold', duration: 7 },
+        { name: 'Exhale', duration: 8 }
+    ];
+
+    // Create beep sound using Web Audio API
+    function playBeep(duration = 100, frequency = 800) {
+        try {
+            const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+            const oscillator = audioContext.createOscillator();
+            const gainNode = audioContext.createGain();
+            
+            oscillator.connect(gainNode);
+            gainNode.connect(audioContext.destination);
+            
+            oscillator.frequency.value = frequency;
+            oscillator.type = 'sine';
+            
+            gainNode.gain.setValueAtTime(0.3, audioContext.currentTime);
+            gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + duration / 1000);
+            
+            oscillator.start(audioContext.currentTime);
+            oscillator.stop(audioContext.currentTime + duration / 1000);
+        } catch (e) {
+            console.log('Audio context not available');
+        }
+    }
+
+    function startBreathingCycle() {
+        currentPhase = 0;
+        playBreathPhase();
+    }
+
+    function playBreathPhase() {
+        if (!isPlaying) return;
+
+        const phase = phases[currentPhase];
+        breathState.innerText = phase.name.toUpperCase();
+        phaseTimeRemaining = phase.duration;
+        breathCount.innerText = phaseTimeRemaining;
+
+        // Play beep at start of phase
+        playBeep(150, 600);
+
+        const phaseInterval = setInterval(() => {
+            if (!isPlaying) {
+                clearInterval(phaseInterval);
+                return;
+            }
+
+            phaseTimeRemaining--;
+            breathCount.innerText = phaseTimeRemaining;
+
+            // Play beep for last 3 seconds
+            if (phaseTimeRemaining <= 3 && phaseTimeRemaining > 0) {
+                playBeep(100, 700);
+            }
+
+            if (phaseTimeRemaining <= 0) {
+                clearInterval(phaseInterval);
+                currentPhase = (currentPhase + 1) % 3;
+                
+                if (isPlaying && timeRemaining > 0) {
+                    setTimeout(playBreathPhase, 300);
+                }
+            }
+        }, 1000);
+    }
+
+    function startSession() {
+        sessionStarted = true;
+        isPlaying = true;
+        timeRemaining = selectedDuration;
+        updateSessionLabel();
+        startBreathingCycle();
+        breathingCircle.classList.add('breathing');
+        playIcon.className = 'fas fa-pause';
+        playText.innerText = 'Pause';
+
+        timerInterval = setInterval(() => {
+            if (isPlaying) {
+                timeRemaining--;
+                updateSessionLabel();
+                
+                if (timeRemaining <= 0) {
+                    clearInterval(timerInterval);
+                    endSession();
+                }
+            }
+        }, 1000);
+    }
+
+    function updateSessionLabel() {
+        if (timeRemaining >= 60) {
+            const minutes = Math.floor(timeRemaining / 60);
+            const seconds = timeRemaining % 60;
+            sessionLabel.innerText = `${minutes}:${seconds.toString().padStart(2, '0')} remaining`;
+        } else {
+            sessionLabel.innerText = `${timeRemaining}s remaining`;
+        }
+    }
+
+    function endSession() {
+        isPlaying = false;
+        sessionLabel.innerText = 'Session Complete! 🎉';
+        playIcon.className = 'fas fa-play';
+        playText.innerText = 'Start';
+        breathState.innerText = 'Done';
+        breathCount.innerText = '✓';
+        breathingCircle.classList.remove('breathing');
+        playBeep(200, 1000);
+    }
+
+    function togglePlayPause() {
+        if (!sessionStarted) {
+            // Start new session
+            startSession();
+        } else if (isPlaying) {
+            // Pause
+            isPlaying = false;
+            breathingCircle.classList.remove('breathing');
+            playIcon.className = 'fas fa-play';
+            playText.innerText = 'Resume';
+            breathState.innerText = 'Paused';
+        } else {
+            // Resume
+            isPlaying = true;
+            breathingCircle.classList.add('breathing');
+            playIcon.className = 'fas fa-pause';
+            playText.innerText = 'Pause';
+            playBeep(100, 800);
+            playBreathPhase();
+        }
+    }
+
+    function resetSession() {
+        isPlaying = false;
+        sessionStarted = false;
+        currentPhase = 0;
+        phaseTimeRemaining = 0;
+        timeRemaining = selectedDuration;
+        
+        if (timerInterval) clearInterval(timerInterval);
+        if (breathInterval) clearInterval(breathInterval);
+        
+        breathingCircle.classList.remove('breathing');
+        playIcon.className = 'fas fa-play';
+        playText.innerText = 'Start';
+        breathState.innerText = 'Inhale';
+        breathCount.innerText = '4';
+        // show a friendly label based on selected duration
+        if (selectedDuration >= 60) {
+            const mins = Math.floor(selectedDuration / 60);
+            sessionLabel.innerText = `${mins} Minutes Session`;
+        } else {
+            sessionLabel.innerText = `${selectedDuration}s Session`;
+        }
+        playBeep(100, 600);
+    }
+
+    // Duration selector handling
+    function setDuration(seconds) {
+        selectedDuration = Number(seconds) || 180;
+        // update active button UI
+        const buttons = document.querySelectorAll('.duration-btn');
+        buttons.forEach(b => b.classList.toggle('active', Number(b.dataset.seconds) === selectedDuration));
+        // reset session to reflect new selection
+        resetSession();
+    }
+
+    // attach duration button listeners
+    document.addEventListener('DOMContentLoaded', () => {
+        const buttons = document.querySelectorAll('.duration-btn');
+        buttons.forEach(btn => {
+            btn.addEventListener('click', () => setDuration(btn.dataset.seconds));
+        });
+        // initialize label
+        if (selectedDuration >= 60) {
+            sessionLabel.innerText = `${Math.floor(selectedDuration/60)} Minutes Session`;
+        } else {
+            sessionLabel.innerText = `${selectedDuration}s Session`;
+        }
+    });
+
+    function goBack() {
+        if (timerInterval) clearInterval(timerInterval);
+        if (breathInterval) clearInterval(breathInterval);
+        window.location.href = 'index.html';
+    }
+</script>
+
+</body>
+</html>
